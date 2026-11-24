@@ -1,31 +1,10 @@
-id: PYSEC-0000-CVE-2026-128130
-details: AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python.
-  Prior to 3.14.4, when the pipelined request queue is full, the pure-Python parser
-  stores the unparsed remainder internally and also returns the same data to its caller.
-  After a handler declines an upgrade request, the caller feeds the remainder back
-  to the parser, causing the buffer to grow with each handled request and dispatching
-  already-handled requests to the application again. The issue affects deployments
-  using AIOHTTP_NO_EXTENSIONS or otherwise running without the standard C-extension
-  wheel, and can cause excessive memory use and repeated request processing. This
-  issue is fixed in version 3.14.4.
+id: PYSEC-2026-4399
+published: "2026-11-13T21:17:45.087Z"
+modified: "2026-11-24T09:33:28.201919Z"
 aliases:
-- CVE-2026-128130
-- GHSA-28qf-cpwq-vmc2
-modified: '2026-11-24T09:33:27.860174Z'
-published: '2026-11-13T21:17:44.893Z'
-references:
-- type: ADVISORY
-  url: https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4
-- type: FIX
-  url: https://github.com/aio-libs/aiohttp/commit/47babd8c23ca79e2bae6cc8dcb5752b61e369fc7
-- type: FIX
-  url: https://github.com/aio-libs/aiohttp/commit/72eaa429cf89b1e20212590f3e704444239569fb
-- type: FIX
-  url: https://github.com/aio-libs/aiohttp/pull/13356
-- type: FIX
-  url: https://github.com/aio-libs/aiohttp/pull/13360
-- type: FIX
-  url: https://github.com/aio-libs/aiohttp/security/advisories/GHSA-28qf-cpwq-vmc2
+- CVE-2026-128131
+- GHSA-h4cc-hm5h-fmm9
+details: AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, aiohttp decompresses each member of a payload containing many concatenated gzip, deflate, or zstd streams by passing the entire remaining input to a new decompressor, causing quadratic CPU use. Empty members produce no output, so client_max_size and output backpressure do not limit the work. A remote attacker can block a server event loop with a crafted compressed request body or WebSocket message, and a malicious server can similarly block a client. This issue is fixed in version 3.14.4.
 affected:
 - package:
     name: aiohttp
@@ -34,10 +13,10 @@ affected:
   ranges:
   - type: ECOSYSTEM
     events:
-    - introduced: '0'
+    - introduced: "0"
     - fixed: 3.14.4
   versions:
-  - '0.1'
+  - "0.1"
   - 0.10.0
   - 0.10.1
   - 0.10.2
@@ -72,7 +51,7 @@ affected:
   - 0.18.3
   - 0.18.4
   - 0.19.0
-  - '0.2'
+  - "0.2"
   - 0.20.0
   - 0.20.1
   - 0.20.2
@@ -96,8 +75,8 @@ affected:
   - 0.22.3
   - 0.22.4
   - 0.22.5
-  - '0.3'
-  - '0.4'
+  - "0.3"
+  - "0.4"
   - 0.4.1
   - 0.4.2
   - 0.4.3
@@ -348,6 +327,19 @@ affected:
   - 3.9.4rc0
   - 3.9.5
   ecosystem_specific: {}
+references:
+- type: ADVISORY
+  url: https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4
+- type: FIX
+  url: https://github.com/aio-libs/aiohttp/commit/d041d4d0fd48c3f0832084d33be16cf1c4835f85
+- type: FIX
+  url: https://github.com/aio-libs/aiohttp/commit/d925a80539ffd227da1d93ab4a5bff123cc777db
+- type: FIX
+  url: https://github.com/aio-libs/aiohttp/pull/13362
+- type: FIX
+  url: https://github.com/aio-libs/aiohttp/pull/13391
+- type: FIX
+  url: https://github.com/aio-libs/aiohttp/security/advisories/GHSA-h4cc-hm5h-fmm9
 severity:
 - type: CVSS_V3
   score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
