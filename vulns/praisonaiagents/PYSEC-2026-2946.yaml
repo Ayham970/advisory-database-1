@@ -72,7 +72,7 @@ details: "## Summary\n\nThe approval system in PraisonAI Agents caches tool appr
 aliases:
 - CVE-2026-56074
 - GHSA-ffp3-3562-8cv3
-modified: '2026-12-10T14:06:38.253404Z'
+modified: '2026-12-10T20:06:05.446125Z'
 published: '2026-07-13T14:36:52.273166Z'
 references:
 - type: WEB
@@ -832,6 +832,7 @@ affected:
   - 1.8.12
   - 1.8.13
   - 1.8.14
+  - 1.9.0
 severity:
 - type: CVSS_V3
   score: CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
