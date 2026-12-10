@@ -1,30 +1,11 @@
-id: PYSEC-0000-CVE-2026-111182
-summary: Hash collisions in orjson.loads() can substitute one JSON object key for
-  another
-details: |
-  `orjson.loads()` caches JSON object keys by a 64-bit hash. When two
-  keys have the same hash, the decoder reuses the cached key without
-  comparing the strings.
-
-  An attacker can supply a colliding key to make the decoder assign a
-  value to the wrong field in the same document or in a later request
-  handled by the same process. This can hide or overwrite a field used
-  for authorization and bypass access controls, even if the application
-  verifies a signature over the original JSON bytes.
+id: PYSEC-2026-4403
+published: "2026-12-10T12:00:01.002Z"
+modified: "2026-12-10T22:01:56.840634Z"
 aliases:
 - CVE-2026-111182
 - GHSA-8w9h-qcf8-jg86
-modified: '2026-12-10T22:01:56.840634Z'
-published: '2026-12-10T12:00:01.002Z'
-references:
-- type: ADVISORY
-  url: https://osv.dev/vulnerability/CVE-2026-111182
-- type: ARTICLE
-  url: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-- type: WEB
-  url: https://github.com/ijl/orjson/blob/8cc10c8689e862ad7c17bd22c3879127094c7cdd/src/decode.rs#L195-L216
-- type: WEB
-  url: https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/deserialize/pyobject.rs#L6-L36
+summary: Hash collisions in orjson.loads() can substitute one JSON object key for another
+details: "`orjson.loads()` caches JSON object keys by a 64-bit hash. When two\nkeys have the same hash, the decoder reuses the cached key without\ncomparing the strings.\n\nAn attacker can supply a colliding key to make the decoder assign a\nvalue to the wrong field in the same document or in a later request\nhandled by the same process. This can hide or overwrite a field used\nfor authorization and bypass access controls, even if the application\nverifies a signature over the original JSON bytes.\n"
 affected:
 - package:
     name: orjson
@@ -172,9 +153,18 @@ affected:
   - 3.9.9
   ecosystem_specific:
     imports:
-    - modules:
+    - attribute: loads
+      modules:
       - orjson
-      attribute: loads
+references:
+- type: ADVISORY
+  url: https://osv.dev/vulnerability/CVE-2026-111182
+- type: ARTICLE
+  url: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+- type: WEB
+  url: "https://github.com/ijl/orjson/blob/8cc10c8689e862ad7c17bd22c3879127094c7cdd/src/decode.rs#L195-L216"
+- type: WEB
+  url: "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/deserialize/pyobject.rs#L6-L36"
 credits:
 - name: OpenAI
   type: FINDER

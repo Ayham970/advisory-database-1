@@ -1,26 +1,11 @@
-id: PYSEC-0000-CVE-2026-111189
-summary: Use-after-free in orjson.loads() when decoding a released memoryview
-details: |
-  `orjson.loads()` reads the buffer address and length of a C-contiguous
-  `memoryview` without checking whether the view has been released.
-  If an application passes a released view after its backing storage has
-  been freed, the decoder reads from freed memory. This can crash the
-  process or expose data from another request if the allocator has reused
-  the memory for that request.
+id: PYSEC-2026-4405
+published: "2026-12-10T12:00:02.881Z"
+modified: "2026-12-10T22:01:56.986268Z"
 aliases:
 - CVE-2026-111189
 - GHSA-xx49-6mph-j9xm
-modified: '2026-12-10T22:01:56.986268Z'
-published: '2026-12-10T12:00:02.881Z'
-references:
-- type: ADVISORY
-  url: https://osv.dev/vulnerability/CVE-2026-111189
-- type: ARTICLE
-  url: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-- type: WEB
-  url: https://github.com/ijl/orjson/blob/1d9ee1c3f98c2391561595aba1a4f66e5c453e91/src/deserialize/deserializer.rs#L34-L47
-- type: WEB
-  url: https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/ffi/pymemoryview.rs#L73-L94
+summary: Use-after-free in orjson.loads() when decoding a released memoryview
+details: "`orjson.loads()` reads the buffer address and length of a C-contiguous\n`memoryview` without checking whether the view has been released.\nIf an application passes a released view after its backing storage has\nbeen freed, the decoder reads from freed memory. This can crash the\nprocess or expose data from another request if the allocator has reused\nthe memory for that request.\n"
 affected:
 - package:
     name: orjson
@@ -124,9 +109,18 @@ affected:
   - 3.9.9
   ecosystem_specific:
     imports:
-    - modules:
+    - attribute: loads
+      modules:
       - orjson
-      attribute: loads
+references:
+- type: ADVISORY
+  url: https://osv.dev/vulnerability/CVE-2026-111189
+- type: ARTICLE
+  url: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+- type: WEB
+  url: "https://github.com/ijl/orjson/blob/1d9ee1c3f98c2391561595aba1a4f66e5c453e91/src/deserialize/deserializer.rs#L34-L47"
+- type: WEB
+  url: "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/ffi/pymemoryview.rs#L73-L94"
 credits:
 - name: OpenAI
   type: FINDER
