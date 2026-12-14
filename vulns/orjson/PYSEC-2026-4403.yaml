@@ -12,6 +12,10 @@ affected:
     ecosystem: PyPI
     purl: pkg:pypi/orjson
   ranges:
+  - type: GIT
+    repo: https://github.com/ijl/orjson
+    events:
+    - introduced: 0c281a0625c91cb7fe53561ce782940483b04f96
   - type: ECOSYSTEM
     events:
     - introduced: 2.0.10

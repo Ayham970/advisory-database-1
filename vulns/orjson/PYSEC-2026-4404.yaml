@@ -20,6 +20,11 @@ affected:
     name: orjson
     ecosystem: PyPI
     purl: pkg:pypi/orjson
+  ranges:
+  - type: GIT
+    repo: https://github.com/ijl/orjson
+    events:
+    - introduced: c2a6e8ff7b898635fb68a85bd5a62df1edf61cfc
   versions:
   - 3.12.0
   - 3.13.0
