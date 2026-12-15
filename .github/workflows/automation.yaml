@@ -6,15 +6,22 @@ on:
   schedule:
   - cron: '*/15 * * * *'
   workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   analysis:
     continue-on-error: false
     name: Analysis
+    permissions:
+      contents: write # Push the analysis results.
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       with:
         fetch-depth: 64
+        persist-credentials: false
     - uses: google/osv/actions/analyze@4917161fbfdb62996f65dfc452cba745780c91a9 # v2026.06.30
       with:
         analyze-git: false
@@ -25,14 +32,20 @@ jobs:
         git config user.email github-actions@github.com
         git add .
     - run: git diff --cached --quiet || git commit -m 'Analysis'
-    - run: git push
+    - run: git -c credential.helper='!gh auth git-credential' push
+      env:
+        GH_TOKEN: ${{ github.token }}
   assign:
     needs: analysis
     continue-on-error: false
     name: Assign IDs
+    permissions:
+      contents: write # Push the assigned advisory IDs.
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      with:
+        persist-credentials: false
     - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
       with:
         go-version: '1.27.x'
@@ -45,4 +58,6 @@ jobs:
       env:
         GONOPROXY: github.com/google/osv.dev
     - run: git diff --cached --quiet || git commit -m 'Assign IDs'
-    - run: git push
+    - run: git -c credential.helper='!gh auth git-credential' push
+      env:
+        GH_TOKEN: ${{ github.token }}

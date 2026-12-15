@@ -1,12 +1,12 @@
 repos:
 - repo: https://github.com/python-jsonschema/check-jsonschema
-  rev: 0.37.3
+  rev: 5030dca3047414c338091455ac41803200ec1f0f  # frozen: 0.37.3
   hooks:
   - id: check-jsonschema
     files: "^vulns/[a-z0-9_-]+/.+\\.yaml"
     args: [--schemafile, "https://raw.githubusercontent.com/ossf/osv-schema/refs/tags/v1.6.7/validation/schema.json", --no-cache]
 - repo: https://github.com/jackdewinter/pymarkdown
-  rev: v0.9.38
+  rev: 5a91b386476b633c4a594951397139aa5ab45a78  # frozen: v0.9.38
   hooks:
     - id: pymarkdown
       # Rules reference: https://pymarkdown.readthedocs.io/en/latest/rules/
@@ -16,3 +16,7 @@ repos:
       - --disable-rules
       - MD013
       - scan
+- repo: https://github.com/zizmorcore/zizmor-pre-commit
+  rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
+  hooks:
+  - id: zizmor
