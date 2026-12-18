@@ -1,29 +1,10 @@
-id: PYSEC-0000-CVE-2026-146635
-details: supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect
-  vulnerability in apple_redirect_handler_post that leaks OAuth codes via unsigned
-  state. Attackers can send crafted Apple sign-in links whose state frontendRedirectURI
-  points to attacker hosts, capturing authorization codes and id_tokens to take over
-  victim accounts via /auth/signinup.
+id: PYSEC-2026-4407
+published: "2026-12-07T15:22:52.407Z"
+modified: "2026-12-18T09:33:15.689920Z"
 aliases:
 - CVE-2026-146635
 - GHSA-3vrp-2rj4-wvw6
-modified: '2026-12-18T09:33:15.689920Z'
-published: '2026-12-07T15:22:52.407Z'
-references:
-- type: WEB
-  url: https://github.com/supertokens/supertokens-python/blob/v0.31.3/supertokens_python/recipe/thirdparty/api/implementation.py
-- type: ADVISORY
-  url: https://github.com/supertokens/supertokens-python/releases/tag/v0.31.4
-- type: ADVISORY
-  url: https://github.com/supertokens/supertokens-python/security/advisories/GHSA-3vrp-2rj4-wvw6
-- type: FIX
-  url: https://github.com/supertokens/supertokens-python/commit/633ccae0baa6dc52032b3a3c7d08e04fb9afb835
-- type: FIX
-  url: https://github.com/supertokens/supertokens-python/commit/b27d1f8d92eea78c1b94e2049dd961c0d57a20b9
-- type: FIX
-  url: https://github.com/supertokens/supertokens-python/commit/c14a0c545a7580ee440822e3003f71cc97d5c868
-- type: FIX
-  url: https://www.vulncheck.com/advisories/supertokens-python-before-0.29.3-0.30.4-and-0.31.4-account-takeover-via-apple-callback-open-redirect
+details: supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect vulnerability in apple_redirect_handler_post that leaks OAuth codes via unsigned state. Attackers can send crafted Apple sign-in links whose state frontendRedirectURI points to attacker hosts, capturing authorization codes and id_tokens to take over victim accounts via /auth/signinup.
 affected:
 - package:
     name: supertokens-python
@@ -32,7 +13,7 @@ affected:
   ranges:
   - type: ECOSYSTEM
     events:
-    - introduced: '0'
+    - introduced: "0"
     - fixed: 0.29.3
     - introduced: 0.30.0
     - fixed: 0.30.4
@@ -177,6 +158,21 @@ affected:
   - 0.9.0
   - 0.9.1
   ecosystem_specific: {}
+references:
+- type: WEB
+  url: https://github.com/supertokens/supertokens-python/blob/v0.31.3/supertokens_python/recipe/thirdparty/api/implementation.py
+- type: ADVISORY
+  url: https://github.com/supertokens/supertokens-python/releases/tag/v0.31.4
+- type: ADVISORY
+  url: https://github.com/supertokens/supertokens-python/security/advisories/GHSA-3vrp-2rj4-wvw6
+- type: FIX
+  url: https://github.com/supertokens/supertokens-python/commit/633ccae0baa6dc52032b3a3c7d08e04fb9afb835
+- type: FIX
+  url: https://github.com/supertokens/supertokens-python/commit/b27d1f8d92eea78c1b94e2049dd961c0d57a20b9
+- type: FIX
+  url: https://github.com/supertokens/supertokens-python/commit/c14a0c545a7580ee440822e3003f71cc97d5c868
+- type: FIX
+  url: https://www.vulncheck.com/advisories/supertokens-python-before-0.29.3-0.30.4-and-0.31.4-account-takeover-via-apple-callback-open-redirect
 severity:
 - type: CVSS_V3
   score: CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N
