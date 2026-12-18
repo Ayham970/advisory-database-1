@@ -6,7 +6,7 @@ affected:
   ranges:
   - events:
     - introduced: 3.0.0
-    - fixed: 3.8.0
+    - fixed: 3.9.0
     type: ECOSYSTEM
   versions:
   - 3.0.0
@@ -28,6 +28,7 @@ affected:
   - 3.5.0
   - 3.6.0
   - 3.7.0
+  - 3.8.0
 aliases:
 - CVE-2025-1550
 - GHSA-48g7-3x6r-xfhp
