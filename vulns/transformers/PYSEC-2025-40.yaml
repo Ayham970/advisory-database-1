@@ -25,7 +25,7 @@ affected:
   - type: ECOSYSTEM
     events:
     - introduced: "0"
-    - fixed: 4.49.0
+    - fixed: 4.50.0
   versions:
   - "0.1"
   - 2.0.0
@@ -186,6 +186,7 @@ affected:
   - 4.48.1
   - 4.48.2
   - 4.48.3
+  - 4.49.0
   - 4.5.0
   - 4.5.1
   - 4.6.0
