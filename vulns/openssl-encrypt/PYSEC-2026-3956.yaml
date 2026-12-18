@@ -14,7 +14,7 @@ affected:
   - type: ECOSYSTEM
     events:
     - introduced: "0"
-    - fixed: 1.4.7
+    - fixed: 1.4.8
   versions:
   - 0.2.2
   - 0.2.3
@@ -67,6 +67,7 @@ affected:
   - 1.4.4
   - 1.4.5
   - 1.4.6
+  - 1.4.7
   ecosystem_specific: {}
 references:
 - type: ADVISORY
