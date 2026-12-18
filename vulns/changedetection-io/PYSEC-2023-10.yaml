@@ -12,7 +12,7 @@ affected:
   - type: ECOSYSTEM
     events:
     - introduced: "0"
-    - fixed: 0.40.1.1
+    - fixed: 0.40.2
   versions:
   - 0.38.2
   - "0.39"
@@ -57,6 +57,7 @@ affected:
   - 0.40.0.3
   - 0.40.0.4
   - 0.40.1.0
+  - 0.40.1.1
 references:
 - type: EVIDENCE
   url: https://github.com/dgtlmoon/changedetection.io/issues/1358
